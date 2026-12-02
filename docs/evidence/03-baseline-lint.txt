@@ -1,0 +1,7 @@
+$ npm run lint
+# run at: 2026-12-02 19:39:37 +0500 | node v24.22.1 | on: baseline (bolt.new export, before any change)
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+# exit code: 0

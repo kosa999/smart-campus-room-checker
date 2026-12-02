@@ -1,0 +1,124 @@
+$ npx vitest run --reporter=verbose
+# run at: 2026-12-02 19:41:46 +0500 | node v24.22.1 | on: branch fix/duration-feedback (Issue #1 fix + Issue #2 tests)
+
+ RUN  v2.1.9 <project-root> (local path redacted)
+
+ ✓ src/lib/availability.regression.test.ts > BUG-A: touching endpoints must not conflict (AC4) > R-A1 AC4: 10:00-10:30 fits exactly between 09:00-10:00 and 10:30-11:30
+ ✓ src/lib/availability.regression.test.ts > BUG-B: availability check must not modify bookings (AC5) > R-B1 AC5: unsorted bookings keep their original order and values
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T01 AC4: 660-720 touching after existing booking is available
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T02 AC1: 540-570 starting exactly now is unavailable
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T03 AC1: 720-720 zero duration is unavailable
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T04 AC1: 750-720 reversed interval is unavailable
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T05 AC1: 1380-1441 past day end is unavailable
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T06 AC2: 720-840 exactly 120 minutes is available
+ ✓ src/lib/availability.first.test.ts > Boundary cases (AC1, AC2, AC4) > T07 AC2: 720-841 (121 minutes) is unavailable
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T08 AC4: 570-600 touching before existing booking is available
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T09 AC4: 630-690 partial overlap is unavailable
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T10 AC4: 570-690 containing the booking is unavailable
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T11 AC4: 615-645 inside the booking is unavailable
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T12 AC4: 600-660 identical interval is unavailable
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T13 AC3: 660-720 in a blocked room is unavailable
+ ✓ src/lib/availability.first.test.ts > Overlap and state cases (AC3, AC4) > T14 AC4: 630-690 with no bookings is available
+ ✓ src/lib/availability.first.test.ts > Data preservation (AC5) > T15 AC5: checking availability does not change bookings or room
+ ✓ src/lib/availability.first.test.ts > Own justified cases > T16 AC4: booking in ANOTHER room does not block this room (600-660 available)
+ ✓ src/lib/availability.first.test.ts > Own justified cases > T17 AC1: 1380-1440 ending exactly at 24:00 is available
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T01 AC4: 660-720 touching after is available
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T02 AC1: 540-570 starts now is unavailable (current-time reason)
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T03 AC1: 720-720 zero duration is unavailable (order reason)
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T04 AC1: 750-720 reversed is unavailable (order reason)
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T05 AC1: 1380-1441 past day end is unavailable (range reason)
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T06 AC2: 720-840 exactly 120 min is available
+ ✓ src/lib/availability.test.ts > Boundary cases (AC1, AC2) > T07 AC2: 720-841 (121 min) is unavailable (max-duration reason)
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T08 AC4: 570-600 touching before is available
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T09 AC4: 630-690 partial overlap is unavailable
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T10 AC4: 570-690 containing the booking is unavailable
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T11 AC4: 615-645 inside the booking is unavailable
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T12 AC4: 600-660 identical interval is unavailable
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T13 AC3: 660-720 in blocked room is unavailable (blocked reason)
+ ✓ src/lib/availability.test.ts > Overlap and state cases (AC3, AC4) > T14 AC4: 630-690 with no bookings is available
+ ✓ src/lib/availability.test.ts > Data preservation (AC5) > T15a AC5: bookings and room are not mutated by any decision
+ ✓ src/lib/availability.test.ts > Data preservation (AC5) > T15b AC5: repeating the same check gives the same result (no hidden state)
+ ✓ src/lib/availability.test.ts > Own justified cases > T16 AC4: booking in another room does not block this room
+ ✓ src/lib/availability.test.ts > Own justified cases > T17 AC1: 1380-1440 ending exactly at 24:00 is available
+ ✓ src/lib/availability.test.ts > Own justified cases > T18 AC1: start = now + 1 (541-571) is available
+ ✓ src/lib/availability.test.ts > Own justified cases > T19 AC2: 119 minutes (720-839) is available
+ ✓ src/lib/availability.test.ts > Own justified cases > T20 AC4: second booking in the room is also checked
+ ✓ src/lib/availability.test.ts > Own justified cases > T21 AC1-AC4: several violations are all reported
+ ✓ src/lib/request.test.ts > parseCheckRequest (form input -> minutes) > valid input is converted to minutes
+ ✓ src/lib/request.test.ts > parseCheckRequest (form input -> minutes) > empty start gives a start error only
+ ✓ src/lib/request.test.ts > parseCheckRequest (form input -> minutes) > empty end gives an end error only
+ ✓ src/lib/request.test.ts > parseCheckRequest (form input -> minutes) > no room gives a room error
+ ✓ src/lib/request.test.ts > parseCheckRequest (form input -> minutes) > everything missing reports all three errors
+ ✓ src/lib/request.test.ts > parseCheckRequest (form input -> minutes) > malformed time text is rejected
+ ✓ src/lib/request.test.ts > getDurationMinutes > returns minutes for a valid interval
+ ✓ src/lib/request.test.ts > getDurationMinutes > returns null for reversed, equal or empty input
+ ✓ src/lib/request.test.ts > Regression: Practice #07 UI scenarios on the real fixture data > A-101 11:37-12:36 is available
+ ✓ src/lib/request.test.ts > Regression: Practice #07 UI scenarios on the real fixture data > blocked room B-202 is unavailable
+ ✓ src/lib/request.test.ts > Regression: Practice #07 UI scenarios on the real fixture data > A-101 11:30-12:30 touches Dr. Brown (ends 11:30) -> available
+ ✓ src/lib/request.test.ts > Regression: Practice #07 UI scenarios on the real fixture data > A-101 10:00-11:00 overlaps Dr. Brown -> unavailable
+ ✓ src/lib/request.test.ts > Regression: Practice #07 UI scenarios on the real fixture data > fixtures are not mutated by checks
+ ✓ src/lib/request.test.ts > R1 isCheckStale (result must not outlive its room / current time) > no check yet -> not stale
+ ✓ src/lib/request.test.ts > R1 isCheckStale (result must not outlive its room / current time) > same room and current time -> not stale
+ ✓ src/lib/request.test.ts > R1 isCheckStale (result must not outlive its room / current time) > another room selected -> stale
+ ✓ src/lib/request.test.ts > R1 isCheckStale (result must not outlive its room / current time) > current time reference changed -> stale
+ ✓ src/lib/request.test.ts > R1 isCheckStale (result must not outlive its room / current time) > why it matters: same interval, later current time flips the decision
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T1 valid free interval -> Available
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T2 overlap with an existing booking -> Unavailable (OVERLAP)
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T3 blocked room -> Unavailable (ROOM_BLOCKED)
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T4 duration = 0 -> validation error
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T5 duration = 121 -> validation error
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T6 past start time -> validation error
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T7 adjacent non-overlapping interval -> Available
+ ✓ src/lib/contract.test.ts > Practice #12 shared test cases T1–T8 > T8 booking data unchanged after checks
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > duration 120 is the maximum allowed
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > duration 1 is the minimum allowed
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > non-numeric, negative, decimal or empty duration is rejected
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > start equal to the current time is not in the future
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > malformed start time is rejected
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > booking past midnight is rejected with a clear message
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > booking ending exactly at 24:00 passes validation
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > missing or unknown room is rejected
+ ✓ src/lib/contract.test.ts > contract edge cases (AC1, AC2, AC6) > messages never reveal who booked the room
+ ✓ src/lib/contract.test.ts > Issue #2 regression: duration longer than 120 minutes (AC2, AC6) > R2-1 121 min is rejected before the availability check with a specific, actionable message
+ ✓ src/lib/contract.test.ts > Issue #2 regression: duration longer than 120 minutes (AC2, AC6) > R2-2 boundary 120 min is still Available (booking rule unchanged)
+ ✓ src/lib/contract.test.ts > Issue #2 regression: duration longer than 120 minutes (AC2, AC6) > R2-3 0 min and non-numeric input keep the generic range message (not "too long")
+ ✓ src/lib/contract.test.ts > Issue #2 regression: duration longer than 120 minutes (AC2, AC6) > R2-4 the message shows the normalised number, not the raw input text
+ ✓ src/lib/contract.test.ts > Issue #2 regression: duration longer than 120 minutes (AC2, AC6) > R2-5 absurdly long durations give a readable message (no huge or exponent numbers)
+ ✓ src/lib/contract.test.ts > Issue #2 regression: duration longer than 120 minutes (AC2, AC6) > R2-6 validation order and booking data are unchanged for 121 min
+ ✓ src/lib/explain.test.ts > E01-E05 deterministic cases flow into the explanation > E01 available slot is explained as free
+ ✓ src/lib/explain.test.ts > E01-E05 deterministic cases flow into the explanation > E02 overlap is explained as overlap
+ ✓ src/lib/explain.test.ts > E01-E05 deterministic cases flow into the explanation > E03 blocked room is explained as blocked
+ ✓ src/lib/explain.test.ts > E01-E05 deterministic cases flow into the explanation > E04 reversed interval (invalid time) maps to INVALID_ORDER
+ ✓ src/lib/explain.test.ts > E01-E05 deterministic cases flow into the explanation > E05 past start time maps to IN_PAST
+ ✓ src/lib/explain.test.ts > E06-E10 input validation (AC3) > E06 empty room label is rejected
+ ✓ src/lib/explain.test.ts > E06-E10 input validation (AC3) > E07 overly long room label is rejected
+ ✓ src/lib/explain.test.ts > E06-E10 input validation (AC3) > E08 malformed time is rejected
+ ✓ src/lib/explain.test.ts > E06-E10 input validation (AC3) > E09 markup / instruction-like label is rejected
+ ✓ src/lib/explain.test.ts > E06-E10 input validation (AC3) > E10 unknown reason code and inconsistent status are rejected
+ ✓ src/lib/explain.test.ts > E11-E14 failure handling (AC4) > E11 timeout gives deterministic fallback
+ ✓ src/lib/explain.test.ts > E11-E14 failure handling (AC4) > E12 API error gives fallback and does not throw
+ ✓ src/lib/explain.test.ts > E11-E14 failure handling (AC4) > E13 adapter returning garbage gives fallback
+ ✓ src/lib/explain.test.ts > E11-E14 failure handling (AC4) > E14 missing key (adapter throws synchronously-style) gives fallback
+ ✓ src/lib/explain.test.ts > E15-E19 output validation (AC2) > E15 contradicting answer is rejected (both directions)
+ ✓ src/lib/explain.test.ts > E15-E19 output validation (AC2) > E16 invented times / booking details are rejected
+ ✓ src/lib/explain.test.ts > E15-E19 output validation (AC2) > E17 more than two sentences is rejected
+ ✓ src/lib/explain.test.ts > E15-E19 output validation (AC2) > E18 too long, empty, wrong shape or markup is rejected
+ ✓ src/lib/explain.test.ts > E15-E19 output validation (AC2) > E19 valid explanation passes and is trimmed
+ ✓ src/lib/explain.test.ts > E20-E23 booking rules stay the source of truth (AC1, AC5) > E20 explaining never changes the result or fixtures
+ ✓ src/lib/explain.test.ts > E20-E23 booking rules stay the source of truth (AC1, AC5) > E21 outcome carries no decision field
+ ✓ src/lib/explain.test.ts > E20-E23 booking rules stay the source of truth (AC1, AC5) > E22 no booker names are sent to the adapter
+ ✓ src/lib/explain.test.ts > E20-E23 booking rules stay the source of truth (AC1, AC5) > E23 every checker reason maps to a known code (no OTHER)
+ ✓ src/lib/explain.test.ts > E24-E25 fixes after agentic review > E24 invented person names/titles are rejected (review finding F2)
+ ✓ src/lib/explain.test.ts > E24-E25 fixes after agentic review > E25 normal explanation is still accepted after the fix
+ ✓ src/lib/explain.test.ts > E26-E30 R2 hardening: untitled names, line breaks, instruction text > E26 untitled invented name is rejected
+ ✓ src/lib/explain.test.ts > E26-E30 R2 hardening: untitled names, line breaks, instruction text > E27 line breaks are rejected
+ ✓ src/lib/explain.test.ts > E26-E30 R2 hardening: untitled names, line breaks, instruction text > E28 instruction-like text is rejected
+ ✓ src/lib/explain.test.ts > E26-E30 R2 hardening: untitled names, line breaks, instruction text > E29 the deterministic summaries still pass for every reason code
+ ✓ src/lib/explain.test.ts > E26-E30 R2 hardening: untitled names, line breaks, instruction text > E30 end-to-end: untitled invented name falls back with invalid_output
+
+ Test Files  6 passed (6)
+      Tests  112 passed (112)
+   Start at  19:41:49
+   Duration  2.18s (transform 446ms, setup 0ms, collect 756ms, tests 227ms, environment 1ms, prepare 1.54s)
+
+# exit code: 0

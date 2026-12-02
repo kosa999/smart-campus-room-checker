@@ -49,6 +49,19 @@ export type ValidatedRequest =
   | { ok: true; start: number; end: number; room: Room }
   | { ok: false; reasonCode: ReasonCode; message: string };
 
+/**
+ * Feedback for a whole-number duration above the maximum (Issue #1).
+ * Uses the parsed number (never the raw input text) and caps very large values,
+ * so the message stays short and readable.
+ */
+function tooLongMessage(duration: number): string {
+  const limit = `The maximum booking length is ${MAX_BOOKING_MINUTES} min (${MAX_BOOKING_MINUTES / 60} hours)`;
+  if (duration > MINUTES_PER_DAY) {
+    return `Duration is too long: more than 24 hours requested. ${limit}.`;
+  }
+  return `Duration is too long: ${duration} min requested. ${limit}, so shorten it by ${duration - MAX_BOOKING_MINUTES} min.`;
+}
+
 /** Layer 1: input validation. Pure, no booking data needed. */
 export function validateRequest(req: ContractRequest, rooms: Room[]): ValidatedRequest {
   const start = labelToMinutes(req.startTime.trim());
@@ -57,13 +70,18 @@ export function validateRequest(req: ContractRequest, rooms: Room[]): ValidatedR
   }
 
   const durationText = req.duration.trim();
+  // Digits only, so Number() is a whole number or Infinity (300+ digits); NaN means "not a number".
   const duration = /^\d+$/.test(durationText) ? Number(durationText) : NaN;
-  if (!Number.isInteger(duration) || duration <= 0 || duration > MAX_BOOKING_MINUTES) {
+  if (Number.isNaN(duration) || duration <= 0) {
     return {
       ok: false,
       reasonCode: 'INVALID_DURATION',
       message: `Duration must be a whole number of minutes from 1 to ${MAX_BOOKING_MINUTES}.`,
     };
+  }
+  if (duration > MAX_BOOKING_MINUTES) {
+    // Issue #1: same rejection (code + validationError) as before, but the message says what is wrong.
+    return { ok: false, reasonCode: 'INVALID_DURATION', message: tooLongMessage(duration) };
   }
 
   const room = rooms.find((r) => r.id === req.roomId);
