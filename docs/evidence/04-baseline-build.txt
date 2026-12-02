@@ -1,0 +1,16 @@
+$ npm run build
+# run at: 2026-12-02 19:39:43 +0500 | node v24.22.1 | on: baseline (bolt.new export, before any change)
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 1579 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.38 kB
+dist/assets/index-DRPMpfFZ.css   19.20 kB │ gzip:  4.33 kB
+dist/assets/index-D6AtqnzZ.js   177.73 kB │ gzip: 55.49 kB
+✓ built in 4.63s
+# exit code: 0

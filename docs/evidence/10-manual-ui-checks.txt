@@ -1,0 +1,14 @@
+# Manual UI checks in the running app (npm run dev, http://localhost:5173), Practice #12 duration form
+# run at: 2026-12-02 ~19:45 +0500 | branch fix/duration-feedback (after the fix) | simulated current time 09:15
+# input = start / duration / room  => what the result card showed
+0 min      12:00 / 0   / A-101 => Invalid input INVALID_DURATION | Duration must be a whole number of minutes from 1 to 120. | available = false
+120 min    12:00 / 120 / A-101 => Available OK | Available: A-101 is free 12:00–14:00. | available = true
+121 min    12:00 / 121 / A-101 => Invalid input INVALID_DURATION | Duration is too long: 121 min requested. The maximum booking length is 120 min (2 hours), so shorten it by 1 min. | available = false
+abc        12:00 / abc / A-101 => Invalid input INVALID_DURATION | Duration must be a whole number of minutes from 1 to 120. | available = false
+overlap    09:30 / 60  / A-101 => Unavailable OVERLAP | Unavailable: 09:30–10:30 overlaps an existing booking in A-101 (09:00–10:00). | available = false
+blocked    12:00 / 60  / B-202 => Unavailable ROOM_BLOCKED | Unavailable: B-202 is blocked and cannot be booked. | available = false
+adjacent   10:00 / 30  / A-101 => Available OK | Available: A-101 is free 10:00–10:30. | available = true
+touch end  11:30 / 30  / A-101 => Available OK | Available: A-101 is free 11:30–12:00. | available = true
+past start 08:00 / 30  / A-101 => Invalid input PAST_START | Start time must be in the future (after 09:15). | available = false
+Footer after all checks: "Booking data: 6 bookings · unchanged since page load"
+# Before the fix the same 121-minute input showed: "Duration must be a whole number of minutes from 1 to 120." (see docs/screenshots/before-121-min.png)

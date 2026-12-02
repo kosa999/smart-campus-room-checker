@@ -1,0 +1,7 @@
+$ npm run typecheck
+# run at: 2026-12-02 19:39:34 +0500 | node v24.22.1 | on: baseline (bolt.new export, before any change)
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+# exit code: 0
