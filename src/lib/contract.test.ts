@@ -161,4 +161,17 @@ describe('Issue #2 regression: duration longer than 120 minutes (AC2, AC6)', () 
     expect(run('08:00', '121', 'r4')).toMatchObject({ reasonCode: 'INVALID_DURATION', validationError: true });
     expect(JSON.stringify([SAMPLE_ROOMS, SAMPLE_BOOKINGS])).toBe(before);
   });
+
+  it('R2-7 (AI review S2/T2) 1440 is the last exact value; a 400-digit duration is "too long", not generic', () => {
+    expect(run('12:00', '1440').message).toBe(
+      'Duration is too long: 1440 min requested. The maximum booking length is 120 min (2 hours), so shorten it by 1320 min.'
+    );
+    // Number('9'.repeat(400)) is Infinity, which is not an integer; it must still count as too long.
+    expect(run('12:00', '9'.repeat(400))).toMatchObject({
+      available: false,
+      reasonCode: 'INVALID_DURATION',
+      validationError: true,
+      message: 'Duration is too long: more than 24 hours requested. The maximum booking length is 120 min (2 hours).',
+    });
+  });
 });

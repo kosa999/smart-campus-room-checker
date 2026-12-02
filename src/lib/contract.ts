@@ -70,8 +70,9 @@ export function validateRequest(req: ContractRequest, rooms: Room[]): ValidatedR
   }
 
   const durationText = req.duration.trim();
+  // Digits only, so Number() is a whole number or Infinity (300+ digits); NaN means "not a number".
   const duration = /^\d+$/.test(durationText) ? Number(durationText) : NaN;
-  if (!Number.isInteger(duration) || duration <= 0) {
+  if (Number.isNaN(duration) || duration <= 0) {
     return {
       ok: false,
       reasonCode: 'INVALID_DURATION',
