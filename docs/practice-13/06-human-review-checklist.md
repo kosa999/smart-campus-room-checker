@@ -1,5 +1,7 @@
 # Practice #13 – Human review checklist (for the teammate reviewer)
 
+**Reviewer for PR #3:** Ospanbekov Arystan (@osspanbekov) · **Author:** Makametzhanov Eskender (@kosa999)
+
 The reviewer works **independently**: read the diff and the linked issues yourself, run the tests yourself and write
 your own comments. The author must not approve their own PR.
 

@@ -1,0 +1,26 @@
+$ npm test   (on main after merge, commit 6cfbc04)
+# run at: 2026-12-02 20:34:13 +0500 | node v24.22.1
+
+ RUN  v2.1.9 <project-root>
+
+ ✓ src/lib/availability.regression.test.ts (2 tests) 3ms
+ ✓ src/lib/availability.first.test.ts (17 tests) 6ms
+ ✓ src/lib/availability.test.ts (22 tests) 8ms
+ ✓ src/lib/request.test.ts (18 tests) 7ms
+ ✓ src/lib/contract.test.ts (24 tests) 11ms
+ ✓ src/lib/explain.test.ts (30 tests) 163ms
+
+ Test Files  6 passed (6)
+      Tests  113 passed (113)
+   Start at  20:34:16
+   Duration  1.43s (transform 473ms, setup 0ms, collect 742ms, tests 199ms, environment 1ms, prepare 1.71s)
+
+# exit code: 0
+
+$ npm run typecheck && npm run lint && npm run build
+typecheck: pass
+lint: pass
+dist/index.html                   0.70 kB │ gzip:  0.38 kB
+dist/assets/index-DRPMpfFZ.css   19.20 kB │ gzip:  4.33 kB
+dist/assets/index-BfZKjM4l.js   178.02 kB │ gzip: 55.60 kB
+✓ built in 4.52s

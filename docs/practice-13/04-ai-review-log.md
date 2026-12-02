@@ -48,4 +48,4 @@ Line numbers refer to the reviewed commit `93d8bb3` on `fix/duration-feedback` (
 - 11 findings: 4 confirmed and acted on or accepted, 2 confirmed but out of scope (T3, T4), 4 unsupported, 1 unverified.
 - No high or medium findings. The booking decision (`available`, `reasonCode`, `validationError`) is unchanged for every input.
 - Follow-up commit `b4eaf01` on the same branch fixes S2 and adds test R2-7 for T2: R2-7 failed before the change (`docs/evidence/11`) and the full suite passes after it (113/113, `docs/evidence/12`).
-- The AI review does **not** replace the human review: a teammate still has to approve the PR before merge.
+- The AI review does **not** replace the human review: Ospanbekov Arystan (@osspanbekov) reviewed and approved PR #3 independently before merge.
