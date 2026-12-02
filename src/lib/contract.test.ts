@@ -105,3 +105,60 @@ describe('contract edge cases (AC1, AC2, AC6)', () => {
     }
   });
 });
+
+// Issue #2: regression tests for Issue #1 (clear feedback for a duration longer than 120 minutes).
+// Expected values come from AC2/AC6 and the issue's acceptance criteria, not from program output.
+describe('Issue #2 regression: duration longer than 120 minutes (AC2, AC6)', () => {
+  const GENERIC = 'Duration must be a whole number of minutes from 1 to 120.';
+
+  it('R2-1 121 min is rejected before the availability check with a specific, actionable message', () => {
+    expect(run('12:00', '121')).toEqual({
+      available: false,
+      reasonCode: 'INVALID_DURATION',
+      message: 'Duration is too long: 121 min requested. The maximum booking length is 120 min (2 hours), so shorten it by 1 min.',
+      validationError: true,
+    });
+  });
+
+  it('R2-2 boundary 120 min is still Available (booking rule unchanged)', () => {
+    expect(run('12:00', '120')).toEqual({
+      available: true,
+      reasonCode: 'OK',
+      message: 'Available: A-101 is free 12:00–14:00.',
+      validationError: false,
+    });
+  });
+
+  it('R2-3 0 min and non-numeric input keep the generic range message (not "too long")', () => {
+    for (const d of ['0', 'abc', '']) {
+      const r = run('12:00', d);
+      expect(r).toMatchObject({ available: false, reasonCode: 'INVALID_DURATION', validationError: true });
+      expect(r.message).toBe(GENERIC);
+    }
+  });
+
+  it('R2-4 the message shows the normalised number, not the raw input text', () => {
+    expect(run('12:00', ' 0150 ').message).toBe(
+      'Duration is too long: 150 min requested. The maximum booking length is 120 min (2 hours), so shorten it by 30 min.'
+    );
+  });
+
+  it('R2-5 absurdly long durations give a readable message (no huge or exponent numbers)', () => {
+    for (const d of ['1441', '99999999999999999999999']) {
+      const r = run('12:00', d);
+      expect(r.reasonCode).toBe('INVALID_DURATION');
+      expect(r.message).toBe(
+        'Duration is too long: more than 24 hours requested. The maximum booking length is 120 min (2 hours).'
+      );
+    }
+  });
+
+  it('R2-6 validation order and booking data are unchanged for 121 min', () => {
+    const before = JSON.stringify([SAMPLE_ROOMS, SAMPLE_BOOKINGS]);
+    // invalid start time is still reported first
+    expect(run('25:00', '121').reasonCode).toBe('INVALID_START_TIME');
+    // blocked room + past start + 121 min: the duration problem is reported (same order as before)
+    expect(run('08:00', '121', 'r4')).toMatchObject({ reasonCode: 'INVALID_DURATION', validationError: true });
+    expect(JSON.stringify([SAMPLE_ROOMS, SAMPLE_BOOKINGS])).toBe(before);
+  });
+});
