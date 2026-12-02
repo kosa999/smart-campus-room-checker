@@ -38,5 +38,5 @@ Manual check in the running app: 0, 120, 121, abc, overlap, blocked, adjacent, p
 - The start/end form still uses the older wording from `availability.ts` ("Booking exceeds the 120-minute maximum…"). Changing it is out of scope (AGENTS.md forbids editing `availability.ts` here); can be a follow-up issue.
 
 ## Review
-- Human review: requested from a teammate. **Do not merge before a teammate approves and all checks pass.**
+- Human review: requested from Ospanbekov Arystan (@osspanbekov) – approved; merged in `6cfbc04`. **Do not merge before a teammate approves and all checks pass.**
 - Simulated AI review (security / performance / tests): see `docs/practice-13/04-ai-review-log.md` and the PR comment.
